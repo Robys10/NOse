@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Interactivo</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f4f9;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+        }
+        .quiz-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            max-width: 600px;
+            width: 100%;
+        }
+        h1 { text-align: center; color: #333; }
+        .question { margin-bottom: 20px; border-bottom: 1px solid #eee; padding-bottom: 15px; }
+        .question p { font-weight: bold; margin-bottom: 10px; }
+        .options label { display: block; margin: 5px 0; cursor: pointer; }
+        button {
+            display: block;
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        button:hover { background-color: #45a049; }
+        #result {
+            margin-top: 20px;
+            text-align: center;
+            font-size: 18px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <h1>🧠 Quiz de Cultura General</h1>
+    <form id="quizForm">
+        <div class="question">
+            <p>1. ¿Cuál es el lugar más frío de la Tierra?</p>
+            <div class="options">
+                <label><input type="radio" name="q1" value="a"> Alaska</label>
+                <label><input type="radio" name="q1" value="b"> La Antártida</label>
+                <label><input type="radio" name="q1" value="c"> Rusia</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>2. ¿Quién escribió "Don Quijote de la Mancha"?</p>
+            <div class="options">
+                <label><input type="radio" name="q2" value="a"> Gabriel García Márquez</label>
+                <label><input type="radio" name="q2" value="b"> Miguel de Cervantes</label>
+                <label><input type="radio" name="q2" value="c"> William Shakespeare</label>
+            </div>
+        </div>
+
+        <div class="question">
+            <p>3. ¿Cuál es el río más largo del mundo?</p>
+            <div class="options">
+                <label><input type="radio" name="q3" value="a"> Amazonas</label>
+                <label><input type="radio" name="q3" value="b"> Nilo</label>
+                <label><input type="radio" name="q3" value="c"> Misuri</label>
+            </div>
+        </div>
+
+        <button type="button" onclick="submitQuiz()">Finalizar Quiz</button>
+    </form>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    function submitQuiz() {
+        // Respuestas correctas
+        const answers = {
+            q1: "b",
+            q2: "b",
+            q3: "a"
+        };
+
+        let score = 0;
+        let total = Object.keys(answers).length;
+        
+        const form = document.getElementById('quizForm');
+        const formData = new FormData(form);
+
+        for (let [question, response] of formData.entries()) {
+            if (response === answers[question]) {
+                score++;
+            }
+        }
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `Obtuviste ${score} de ${total} correctas.`;
+        
+        if(score === total) {
+            resultDiv.style.color = "green";
+            resultDiv.innerHTML += " ¡Excelente trabajo! 🏆";
+        } else {
+            resultDiv.style.color = "#d35400";
+        }
+    }
+</script>
+
+</body>
+</html>
